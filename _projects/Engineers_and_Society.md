@@ -6,8 +6,6 @@ image: /assets/images/Engineering_Ethics.jpeg
 image_style: "width: 450px"
 ---
 
-*MAE 4300 — Engineers and Society*
-
 <div style="text-align: center; margin: 25px 0;">
     <img src="/assets/images/Boeing737.jpg"
          alt="Boeing 737 MAX"
