@@ -2,14 +2,36 @@
 layout: default
 ---
 
-<h1>{{ page.title }}</h1>
+<div style="display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;">
 
-<p><img src="{{ page.image | relative_url }}" alt="{{ page.imagealt }}" class="project-image" /></p>
+    <h1 style="flex: 1; margin: 0;">
+        {{ page.title }}
+    </h1>
+
+    {% if page.image %}
+    <img src="{{ page.image | relative_url }}"
+         alt="{{ page.imagealt | default: page.title }}"
+         class="project-image"
+         style="width: 250px;
+                max-width: 100%;
+                height: auto;
+                margin: 0;
+                border-radius: 10px;" />
+    {% endif %}
+
+</div>
 
 {{ content }}
 
+{% if page.technologies %}
 <p><strong>Technologies Used</strong>: {{ page.technologies | join: ", " }}</p>
+{% endif %}
 
-<a href={{ "/projects/" | relative_url }} class="back-arrow">
+<a href="{{ '/projects/' | relative_url }}" class="back-arrow">
     <i class="bi bi-arrow-left-circle-fill"></i> Back to Projects
 </a>
